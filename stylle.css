@@ -1,0 +1,156 @@
+/* Reset simple */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(120deg, #0f172a, #111827);
+  padding: 30px;
+}
+
+/* Container */
+.container{
+  width: min(900px, 95%);
+}
+
+/* CARD GRID */
+.place-card{
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "photo title"
+    "photo desc";
+  gap: 18px;
+
+  padding: 18px;
+  border-radius: 18px;
+
+  /* rendu moderne */
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+
+  backdrop-filter: blur(10px);
+
+  overflow: hidden;/* pour les coins arrondis */
+  transition: transform 0.3s ease; /* pour l'effet hover */
+}
+
+/* effet hover */
+.place-card:hover{
+  transform: translateY(-6px);
+}
+
+/* PHOTO */
+.place-photo{
+  grid-area: photo;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.place-photo img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* pour que l'image remplisse le conteneur sans déformation */
+  display: block; /* pour éviter les espaces blancs sous l'image */
+
+  transform: scale(1);
+  transition: transform 0.5s ease;
+}
+
+.place-card:hover .place-photo img{
+  transform: scale(1.08); /* léger zoom sur l'image au hover */
+}
+
+/* Badge */
+.badge{
+  position: absolute;
+  top: 12px;
+  left: 12px;
+
+  padding: 6px 12px;
+  border-radius: 999px;
+
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  font-size: 13px;
+  letter-spacing: 1px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* TITLE */
+.place-title{
+  grid-area: title;
+  align-self: center;
+}
+
+.place-title h2{
+  font-size: 34px;
+  color: white;
+  margin-bottom: 6px;
+}
+
+.mini{
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+/* DESCRIPTION */
+.place-desc{
+  grid-area: desc;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 16px;
+  line-height: 1.6;
+
+  display: grid;
+  gap: 14px;
+}
+
+/* Buttons */
+.actions{
+  display: flex;
+  gap: 10px;
+}
+
+.btn{
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.06);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn:hover{
+  background: rgba(255,255,255,0.18);
+}
+
+.btn.primary{
+  background: rgba(59, 130, 246, 0.9);
+  border: none;
+}
+
+.btn.primary:hover{
+  background: rgba(37, 99, 235, 1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px){
+  .place-card{
+    grid-template-columns: 1fr;
+    grid-template-rows: 220px auto auto;
+    grid-template-areas:
+      "photo"
+      "title"
+      "desc";
+  }
+}
